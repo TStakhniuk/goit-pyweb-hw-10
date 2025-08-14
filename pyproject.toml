@@ -1,0 +1,24 @@
+[project]
+name = "goit-pyweb-hw-10"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "TStakhniuk",email = "tpstakhniuk@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=5.2.5,<6.0.0)",
+    "pymongo (>=4.14.0,<5.0.0)",
+    "python-dotenv (>=1.1.1,<2.0.0)",
+    "psycopg2 (>=2.9.10,<3.0.0)",
+    "django-widget-tweaks (>=1.5.0,<2.0.0)",
+    "unidecode (>=1.4.0,<2.0.0)",
+    "requests (>=2.32.4,<3.0.0)",
+    "bs4 (>=0.0.2,<0.0.3)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

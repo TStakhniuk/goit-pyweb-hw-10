@@ -1,0 +1,54 @@
+{% extends "quotesapp/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="w-50 border p-4 rounded shadow" style="background-color: #f8f9fa;">
+        <h2 class="mb-4 text-center">Scrape Quotes</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %}"
+             role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'quotesapp:scrape_quotes' %}">
+            {% csrf_token %}
+
+            <p class="mb-3 text-center">
+                Scraping will be done from:
+                <strong>https://quotes.toscrape.com/</strong>
+            </p>
+
+            <div id="spinner" class="text-center mb-2" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                <button id="scrape-btn" type="submit" class="btn btn-primary">
+                    Start Scraping
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.querySelector("form");
+        const button = document.getElementById("scrape-btn");
+        const spinner = document.getElementById("spinner");
+
+        form.addEventListener("submit", function() {
+            spinner.style.display = "block";
+            button.disabled = true;
+            button.innerHTML = "Scraping in progress...";
+        });
+    });
+</script>
+
+{% endblock %}

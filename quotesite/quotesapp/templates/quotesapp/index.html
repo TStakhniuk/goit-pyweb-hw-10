@@ -1,0 +1,78 @@
+{% extends 'quotesapp/base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+
+{% if tag %}
+<h3>Viewing tag: <a href="{% url 'quotesapp:main_tag_paginate' tag 1 %}">{{ tag }}</a></h3>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-8">
+        {% for quote in quotes %}
+        <div class="quote" itemscope="" itemtype="http://schema.org/CreativeWork">
+                <span class="text" itemprop="text">
+                    {{ quote.quote }}
+                </span>
+            <span>by <small class="author" itemprop="author">{{ quote.author.fullname }}</small>
+        <a href="{% url 'quotesapp:author_detail' quote.author.fullname|urlify %}">(about)</a>
+        </span>
+            <div class="tags">
+                Tags:
+                {% for tag in quote.tags.all %}
+                    <a class="tag" href="{% url 'quotesapp:main_tag_paginate' tag.name 1 %}">{{ tag.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% endfor %}
+
+        <nav>
+            <ul class="pager">
+                {% if quotes.has_previous %}
+                <li class="previous">
+                    {% if tag %}
+                    <a href="{% url 'quotesapp:main_tag_paginate' tag quotes.previous_page_number %}">
+                        <span aria-hidden="true">←</span> Previous
+                    </a>
+                    {% else %}
+                    <a href="{% url 'quotesapp:main_paginate' quotes.previous_page_number %}">
+                        <span aria-hidden="true">←</span> Previous
+                    </a>
+                    {% endif %}
+                </li>
+                {% endif %}
+
+                {% if quotes.has_next %}
+                <li class="next">
+                    {% if tag %}
+                    <a href="{% url 'quotesapp:main_tag_paginate' tag quotes.next_page_number %}">
+                        Next <span aria-hidden="true">→</span>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'quotesapp:main_paginate' quotes.next_page_number %}">
+                        Next <span aria-hidden="true">→</span>
+                    </a>
+                    {% endif %}
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+
+    </div>
+
+    <div class="col-md-4 tags-box">
+        <h2>Top Ten tags</h2>
+        {% for t in top_tags %}
+            <span class="tag-item">
+                <a class="tag" style="font-size: {{ t.font_size }}px;"
+                   href="{% url 'quotesapp:main_tag_paginate' t.name 1 %}">
+                    {{ t.name }}
+                </a>
+            </span>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
